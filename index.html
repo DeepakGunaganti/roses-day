@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message For You</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- First Password Lock Screen -->
+    <div class="password-lock" id="passwordLock1">
+        <div class="lock-container">
+            <div class="lock-icon">🔐</div>
+            <h1>Enter the Secret Code</h1>
+            <p>This message is just for you...</p>
+            <div class="password-wrapper">
+                <input 
+                    type="password" 
+                    id="passwordInput1" 
+                    placeholder="Enter password" 
+                    class="password-input"
+                    onkeypress="handlePasswordKeypress(event, 1)"
+                >
+                <button class="toggle-password" onclick="togglePasswordVisibility(1)" type="button">👁️</button>
+            </div>
+            <button class="lock-btn" onclick="checkPassword(1)">Unlock 💕</button>
+            <p class="hint">Hint: Think of something special about us...</p>
+        </div>
+    </div>
+
+    <!-- Second Password Lock Screen -->
+    <div class="password-lock" id="passwordLock2" style="display: none;">
+        <div class="lock-container">
+            <div class="lock-icon">💝</div>
+            <h1>One More Secret...</h1>
+            <p>You're almost there! Enter the final code...</p>
+            <div class="password-wrapper">
+                <input 
+                    type="password" 
+                    id="passwordInput2" 
+                    placeholder="Enter password" 
+                    class="password-input"
+                    onkeypress="handlePasswordKeypress(event, 2)"
+                >
+                <button class="toggle-password" onclick="togglePasswordVisibility(2)" type="button">👁️</button>
+            </div>
+            <button class="lock-btn" onclick="checkPassword(2)">Open My Heart 💕</button>
+            <p class="hint">Hint: My special date...</p>
+        </div>
+    </div>
+
+    <div class="container" id="mainContent" style="display: none;">
+        <!-- Theme toggle -->
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode">🌙</button>
+
+        <!-- Music player -->
+        <div class="music-player">
+            <button class="music-btn" onclick="toggleMusic()" title="Toggle background music">🎵</button>
+            <audio id="bgMusic" loop>
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <!-- Floating hearts background -->
+        <div class="hearts-container"></div>
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <button class="nav-btn" onclick="scrollToSection('hero')">Home</button>
+            <button class="nav-btn" onclick="scrollToSection('story')">Our Story</button>
+            <button class="nav-btn" onclick="scrollToSection('timeline')">Timeline</button>
+            <button class="nav-btn" onclick="scrollToSection('gallery')">Memories</button>
+            <button class="nav-btn" onclick="scrollToSection('proposal')">Proposal</button>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="hero" class="section hero-section">
+            <div class="message-box">
+                <h1 class="title">💕Happy Valentine's Day💕Week,❤️Ammulu❤️ </h1>
+                
+                <div class="message-section">
+                    <p class="message-text typewriter" id="mainMessage"></p>
+                </div>
+
+                <div class="slideshow-container">
+                    <div class="slide fade">
+                        <div class="slide-content">
+                            <span class="emoji">💕</span>
+                            <p>You make me believe in love</p>
+                        </div>
+                    </div>
+                    <div class="slide fade">
+                        <div class="slide-content">
+                            <span class="emoji">🌹</span>
+                            <p>You are my greatest blessing</p>
+                        </div>
+                    </div>
+                    <div class="slide fade">
+                        <div class="slide-content">
+                            <span class="emoji">✨</span>
+                            <p>You light up my world</p>
+                        </div>
+                    </div>
+                    <div class="slide fade">
+                        <div class="slide-content">
+                            <span class="emoji">💑</span>
+                            <p>Forever with you is my dream</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Story Section -->
+        <section id="story" class="section story-section">
+            <div class="story-box fade-in-on-scroll">
+                <h2>How We Met</h2>
+                <p>
+                    It was a moment I'll never forget. When our eyes first met, 
+                    I knew something special was about to begin. Every conversation, 
+                    every laugh, every quiet moment together has been a gift. 
+                    You've changed my life in ways I never imagined possible.
+                </p>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="timeline" class="section timeline-section">
+            <h2>Our Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item fade-in-on-scroll">
+                    <div class="timeline-marker">📍</div>
+                    <div class="timeline-content">
+                        <h3>The Beginning</h3>
+                        <p>When we first met and everything changed</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in-on-scroll">
+                    <div class="timeline-marker">💫</div>
+                    <div class="timeline-content">
+                        <h3>First Date</h3>
+                        <p>A night I'll treasure forever</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in-on-scroll">
+                    <div class="timeline-marker">❤️</div>
+                    <div class="timeline-content">
+                        <h3>Falling in Love</h3>
+                        <p>Realizing you're my person</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in-on-scroll">
+                    <div class="timeline-marker">💍</div>
+                    <div class="timeline-content">
+                        <h3>Today</h3>
+                        <p>The day I ask you to be mine forever</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="section gallery-section">
+            <h2>Our Memories</h2>
+            <div class="gallery">
+                <div class="gallery-item fade-in-on-scroll">
+                    <div class="gallery-placeholder">📸</div>
+                    <p>Your smile</p>
+                </div>
+                <div class="gallery-item fade-in-on-scroll">
+                    <div class="gallery-placeholder">🌅</div>
+                    <p>Sunrise together</p>
+                </div>
+                <div class="gallery-item fade-in-on-scroll">
+                    <div class="gallery-placeholder">🎭</div>
+                    <p>Our adventures</p>
+                </div>
+                <div class="gallery-item fade-in-on-scroll">
+                    <div class="gallery-placeholder">🌙</div>
+                    <p>Starry nights</p>
+                </div>
+                <div class="gallery-item fade-in-on-scroll">
+                    <div class="gallery-placeholder">🎂</div>
+                    <p>Celebrations</p>
+                </div>
+                <div class="gallery-item fade-in-on-scroll">
+                    <div class="gallery-placeholder">🏖️</div>
+                    <p>Beach days</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Countdown Section -->
+        <section class="section countdown-section">
+            <h2>Countdown to Forever</h2>
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-value" id="days">0</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="hours">0</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="minutes">0</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="seconds">0</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proposal Section -->
+        <section id="proposal" class="section proposal-section">
+            <div class="proposal-box fade-in-on-scroll">
+                <p class="proposal-text">Will you be mine?</p>
+                <div class="button-group">
+                    <button class="btn yes-btn" onclick="handleYes()">Yes! 💕</button>
+                    <button class="btn no-btn" onclick="handleNo()">No</button>
+                </div>
+                <div class="response-message" id="responseMessage"></div>
+            </div>
+        </section>
+
+        <!-- Confetti container -->
+        <div id="confetti-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
